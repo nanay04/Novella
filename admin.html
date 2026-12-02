@@ -3,21 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kelola Peminjaman | Novella</title>
-    <link rel="stylesheet" href="crud.css" />
+    <title>Admin Novella | Novella</title>
+    <link rel="stylesheet" href="admin.css" />
   </head>
+
   <body>
     <div class="container">
       <header>
-        <h1>Kelola Peminjaman</h1>
-        <p>Kelola pengajuan peminjaman dan persediaan buku Novella.</p>
+        <h1>Admin Novella</h1>
+        <p>Kelola data peminjaman dan persediaan buku Novella.</p>
       </header>
 
       <div class="top-actions">
-        <a href="peminjaman.html" class="back-button">Kembali</a>
+        <a href="dashboard.html" class="back-button">Kembali ke Dashboard</a>
         <a href="katalog.html" class="catalog-button">Lihat Katalog</a>
       </div>
 
+      <!-- PENGELOLAAN STOK BUKU -->
       <section class="stock-section">
         <div class="section-heading">
           <div>
@@ -41,6 +43,7 @@
         </div>
       </section>
 
+      <!-- DAFTAR PENGAJUAN PEMINJAMAN -->
       <section class="loan-section">
         <h2>Daftar Pengajuan Peminjaman</h2>
         <p class="section-description">
@@ -163,20 +166,20 @@
           const jumlah = stok[judul];
 
           tempatStok.innerHTML += `
-          <tr>
-            <td>${index + 1}</td>
-            <td>${judul}</td>
-            <td>
-              <span class="stock-number">${jumlah}</span>
-            </td>
-            <td>
-              <button class="edit-stock-button"
-                onclick="editStok('${judul.replace(/'/g, "\\'")}')">
-                Edit Stok
-              </button>
-            </td>
-          </tr>
-        `;
+            <tr>
+              <td>${index + 1}</td>
+              <td>${judul}</td>
+              <td>
+                <span class="stock-number">${jumlah}</span>
+              </td>
+              <td>
+                <button class="edit-stock-button"
+                  onclick="editStok('${judul.replace(/'/g, "\\'")}')">
+                  Edit Stok
+                </button>
+              </td>
+            </tr>
+          `;
         });
       }
 
@@ -272,12 +275,12 @@
 
         if (data.length === 0) {
           tempatData.innerHTML = `
-          <tr>
-            <td colspan="6" class="empty-data">
-              Belum ada pengajuan peminjaman.
-            </td>
-          </tr>
-        `;
+            <tr>
+              <td colspan="6" class="empty-data">
+                Belum ada pengajuan peminjaman.
+              </td>
+            </tr>
+          `;
 
           return;
         }
@@ -286,70 +289,70 @@
           const status = statusAktif(item);
 
           tempatData.innerHTML += `
-          <tr>
-            <td>${index + 1}</td>
-            <td>
-              <strong>${item.nama}</strong><br>
-              <small>NISN: ${item.nisn}</small>
-            </td>
-            <td>${item.buku.join(", ")}</td>
-            <td>${formatTanggal(item.tanggalPinjam)}</td>
-            <td>
-              <span class="status">${status}</span>
-              ${item.alasan ? `<small class="reason">${item.alasan}</small>` : ""}
-            </td>
-            <td>
-              <div class="action-buttons">
-                ${
-                  item.status === "Menunggu Persetujuan"
-                    ? `
-                      <button class="approve-button"
-                        onclick="ubahStatus(${item.id}, 'Disetujui')">
-                        Setujui
-                      </button>
-                      <button class="reject-button"
-                        onclick="tolakPeminjaman(${item.id})">
-                        Tolak
-                      </button>
-                    `
-                    : ""
-                }
+            <tr>
+              <td>${index + 1}</td>
+              <td>
+                <strong>${item.nama}</strong><br>
+                <small>NISN: ${item.nisn}</small>
+              </td>
+              <td>${item.buku.join(", ")}</td>
+              <td>${formatTanggal(item.tanggalPinjam)}</td>
+              <td>
+                <span class="status">${status}</span>
+                ${item.alasan ? `<small class="reason">${item.alasan}</small>` : ""}
+              </td>
+              <td>
+                <div class="action-buttons">
+                  ${
+                    item.status === "Menunggu Persetujuan"
+                      ? `
+                        <button class="approve-button"
+                          onclick="ubahStatus(${item.id}, 'Disetujui')">
+                          Setujui
+                        </button>
+                        <button class="reject-button"
+                          onclick="tolakPeminjaman(${item.id})">
+                          Tolak
+                        </button>
+                      `
+                      : ""
+                  }
 
-                ${
-                  item.status === "Disetujui"
-                    ? `
-                      <button class="borrowed-button"
-                        onclick="ubahStatus(${item.id}, 'Sedang Dipinjam')">
-                        Sedang Dipinjam
-                      </button>
-                    `
-                    : ""
-                }
+                  ${
+                    item.status === "Disetujui"
+                      ? `
+                        <button class="borrowed-button"
+                          onclick="ubahStatus(${item.id}, 'Sedang Dipinjam')">
+                          Sedang Dipinjam
+                        </button>
+                      `
+                      : ""
+                  }
 
-                ${
-                  item.status === "Sedang Dipinjam"
-                    ? `
-                      <button class="return-button"
-                        onclick="ubahStatus(${item.id}, 'Dikembalikan')">
-                        Dikembalikan
-                      </button>
-                    `
-                    : ""
-                }
+                  ${
+                    item.status === "Sedang Dipinjam"
+                      ? `
+                        <button class="return-button"
+                          onclick="ubahStatus(${item.id}, 'Dikembalikan')">
+                          Dikembalikan
+                        </button>
+                      `
+                      : ""
+                  }
 
-                <button class="edit-button"
-                  onclick="editNama(${item.id})">
-                  Edit Nama
-                </button>
+                  <button class="edit-button"
+                    onclick="editNama(${item.id})">
+                    Edit Nama
+                  </button>
 
-                <button class="delete-button"
-                  onclick="hapusData(${item.id})">
-                  Hapus
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
+                  <button class="delete-button"
+                    onclick="hapusData(${item.id})">
+                    Hapus
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
         });
       }
 

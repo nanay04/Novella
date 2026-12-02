@@ -1,3 +1,6 @@
+/* ================================
+   RESET DAN DASAR HALAMAN
+================================ */
 * {
   margin: 0;
   padding: 0;
@@ -5,45 +8,58 @@
 }
 
 body {
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", Arial, sans-serif;
   background: #f8f7f2;
   color: #243b53;
   padding: 35px 20px;
+  line-height: 1.5;
 }
 
 .container {
+  width: 100%;
   max-width: 1250px;
   margin: auto;
 }
 
+/* ================================
+   HEADER
+================================ */
 header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 }
 
 header h1 {
   font-size: 32px;
+  font-weight: 700;
   margin-bottom: 8px;
+  color: #243b53;
 }
 
-header p,
-.section-description {
+header p {
   color: #718096;
   font-size: 14px;
 }
 
+/* ================================
+   TOMBOL NAVIGASI
+================================ */
 .top-actions {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 25px;
 }
 
 .top-actions a {
+  display: inline-block;
   text-decoration: none;
   padding: 10px 18px;
   border-radius: 8px;
   font-size: 14px;
-  transition: 0.2s;
+  font-weight: 500;
+  transition: 0.2s ease;
 }
 
 .back-button {
@@ -58,10 +74,15 @@ header p,
 
 .top-actions a:hover {
   opacity: 0.8;
+  transform: translateY(-1px);
 }
 
+/* ================================
+   KARTU BAGIAN
+================================ */
 .stock-section,
 .loan-section {
+  width: 100%;
   background: white;
   padding: 25px;
   border-radius: 14px;
@@ -69,25 +90,42 @@ header p,
   box-shadow: 0 4px 18px rgba(36, 59, 83, 0.06);
 }
 
+/* ================================
+   JUDUL BAGIAN
+================================ */
 .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 18px;
 }
 
 .stock-section h2,
 .loan-section h2 {
   font-size: 21px;
+  font-weight: 600;
+  color: #243b53;
   margin-bottom: 6px;
 }
 
-.stock-section p {
+.stock-section p,
+.section-description {
   color: #718096;
   font-size: 13px;
 }
 
+.loan-section .section-description {
+  margin-bottom: 18px;
+}
+
+/* ================================
+   TABEL
+================================ */
 .stock-table-wrapper,
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
+  border-radius: 8px;
 }
 
 table {
@@ -103,6 +141,7 @@ th {
   font-size: 13px;
   font-weight: 500;
   text-align: left;
+  white-space: nowrap;
 }
 
 td {
@@ -110,16 +149,29 @@ td {
   border-bottom: 1px solid #edf0f2;
   font-size: 13px;
   vertical-align: middle;
+  color: #43566b;
 }
 
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ================================
+   STOK BUKU
+================================ */
 .stock-number {
   display: inline-block;
-  min-width: 35px;
+  min-width: 38px;
   padding: 6px 10px;
   background: #e8edf2;
   border-radius: 6px;
   text-align: center;
   font-weight: 600;
+  color: #243b53;
 }
 
 .edit-stock-button {
@@ -130,16 +182,17 @@ td {
   border-radius: 6px;
   cursor: pointer;
   font-family: inherit;
+  font-size: 12px;
+  transition: 0.2s;
 }
 
 .edit-stock-button:hover {
   background: #d5e0e9;
 }
 
-.loan-section .section-description {
-  margin-bottom: 18px;
-}
-
+/* ================================
+   STATUS PEMINJAMAN
+================================ */
 .status {
   display: inline-block;
   font-weight: 600;
@@ -150,13 +203,17 @@ td small {
   display: inline-block;
   margin-top: 5px;
   color: #718096;
+  font-size: 11px;
 }
 
 .reason {
   max-width: 180px;
-  color: #b45353;
+  color: #b45353 !important;
 }
 
+/* ================================
+   TOMBOL AKSI PEMINJAMAN
+================================ */
 .action-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -176,6 +233,7 @@ td small {
 
 .action-buttons button:hover {
   opacity: 0.8;
+  transform: translateY(-1px);
 }
 
 .approve-button {
@@ -208,10 +266,36 @@ td small {
   color: #9a4141;
 }
 
+/* ================================
+   DATA KOSONG
+================================ */
 .empty-data {
   text-align: center;
   padding: 30px;
   color: #718096;
+}
+
+/* ================================
+   RESPONSIVE TABLET DAN HP
+================================ */
+@media (max-width: 768px) {
+  body {
+    padding: 25px 15px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  .stock-section,
+  .loan-section {
+    padding: 20px;
+  }
+
+  .stock-section h2,
+  .loan-section h2 {
+    font-size: 19px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -219,17 +303,39 @@ td small {
     padding: 20px 12px;
   }
 
+  header {
+    margin-bottom: 22px;
+  }
+
   header h1 {
     font-size: 25px;
   }
 
-  .stock-section,
-  .loan-section {
-    padding: 17px;
+  header p {
+    font-size: 12px;
+  }
+
+  .top-actions {
+    gap: 8px;
   }
 
   .top-actions a {
     padding: 9px 12px;
     font-size: 12px;
+  }
+
+  .stock-section,
+  .loan-section {
+    padding: 17px;
+    border-radius: 11px;
+  }
+
+  .stock-section h2,
+  .loan-section h2 {
+    font-size: 18px;
+  }
+
+  .action-buttons {
+    min-width: 160px;
   }
 }

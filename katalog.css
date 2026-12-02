@@ -1,16 +1,19 @@
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* BODY */
 body {
   font-family: "Outfit", sans-serif;
   background: #f8f7f2;
   color: #243b53;
 }
 
-/* Sidebar */
+/* ================= SIDEBAR ================= */
+
 .sidebar {
   width: 240px;
   height: 100vh;
@@ -23,8 +26,10 @@ body {
   display: flex;
   flex-direction: column;
   z-index: 10;
+  flex-shrink: 0;
 }
 
+/* LOGO */
 .sidebar-logo h2 {
   font-size: 27px;
   margin-bottom: 10px;
@@ -36,27 +41,31 @@ body {
   line-height: 1.6;
 }
 
+/* MENU */
 .sidebar-menu {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 40px;
+  margin-top: 45px;
 }
 
 .sidebar-menu a {
-  color: #d5dfe8;
+  color: #e8edf2;
   text-decoration: none;
   font-size: 14px;
   padding: 12px 14px;
   border-radius: 7px;
-  transition: 0.2s;
+  transition: none;
 }
 
+/* Menghilangkan tanda aktif dan hover sidebar */
 .sidebar-menu a:hover,
 .sidebar-menu a.active {
-  background: #405873;
-  color: white;
+  background: transparent;
+  color: #e8edf2;
 }
+
+/* ================= LOGOUT ================= */
 
 .logout {
   margin-top: auto;
@@ -65,21 +74,28 @@ body {
 .logout hr {
   border: none;
   border-top: 1px solid #52677e;
-  margin-bottom: 18px;
+  margin-bottom: 15px;
 }
 
 .logout a {
-  color: #d5dfe8;
+  color: #e8edf2;
   text-decoration: none;
   font-size: 14px;
   padding: 10px 14px;
   display: block;
 }
 
-/* Main Content */
+.logout a:hover {
+  background: transparent;
+  color: #e8edf2;
+}
+
+/* ================= MAIN CONTENT ================= */
+
 .main-content {
   margin-left: 240px;
   padding: 40px;
+  min-width: 0;
 }
 
 .page-header {
@@ -110,7 +126,8 @@ body {
   font-size: 14px;
 }
 
-/* Book Cards */
+/* ================= BOOK CARDS ================= */
+
 .book-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -185,7 +202,8 @@ body {
   background: #405873;
 }
 
-/* Modal Detail */
+/* ================= MODAL DETAIL ================= */
+
 .modal {
   display: none;
   position: fixed;
@@ -279,7 +297,8 @@ body {
   cursor: not-allowed;
 }
 
-/* Responsive */
+/* ================= RESPONSIVE ================= */
+
 @media (max-width: 1100px) {
   .book-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -292,12 +311,12 @@ body {
 
 @media (max-width: 800px) {
   .sidebar {
-    width: 190px;
-    padding: 25px 15px;
+    width: 240px;
+    padding: 30px 22px;
   }
 
   .main-content {
-    margin-left: 190px;
+    margin-left: 240px;
     padding: 25px 18px;
   }
 
@@ -311,18 +330,18 @@ body {
     width: 100%;
     height: auto;
     position: relative;
-    padding: 18px;
+    padding: 30px 22px;
   }
 
   .sidebar-menu {
-    margin-top: 18px;
+    margin-top: 25px;
     flex-direction: row;
     flex-wrap: wrap;
   }
 
   .sidebar-menu a {
-    font-size: 12px;
-    padding: 8px 10px;
+    font-size: 14px;
+    padding: 12px 14px;
   }
 
   .logout {

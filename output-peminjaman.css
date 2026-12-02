@@ -1,203 +1,178 @@
 /* PENGATURAN DASAR */
-/* Mengatur seluruh elemen agar tidak memiliki margin dan padding bawaan */
 * {
-  margin: 0; /* Menghilangkan margin bawaan */
-  padding: 0; /* Menghilangkan padding bawaan */
-  box-sizing: border-box; /* Menghitung padding dan border dalam ukuran elemen */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Mengatur tampilan dasar halaman */
+/* MENGATUR TAMPILAN DASAR HALAMAN */
 body {
-  font-family: "Outfit", sans-serif; /* Jenis font yang digunakan */
-  background: #f8f7f2; /* Warna background halaman */
-  color: #243b53; /* Warna teks utama */
-  padding: 40px 20px; /* Jarak halaman dari tepi atas dan samping */
+  font-family: "Outfit", sans-serif;
+  background: #f8f7f2;
+  color: #243b53;
+  padding: 40px 20px;
 }
 
 /* CONTAINER UTAMA */
-/* Kotak utama yang menampung seluruh detail peminjaman */
 .container {
-  max-width: 750px; /* Batas maksimal lebar container */
-  margin: auto; /* Membuat container berada di tengah */
-  padding: 40px; /* Jarak isi dengan tepi container */
-  background: #ffffff; /* Background putih */
-  border-radius: 22px; /* Membuat sudut container melengkung */
-  box-shadow: 0 10px 35px rgba(36, 59, 83, 0.08); /* Memberikan bayangan */
+  max-width: 750px;
+  margin: auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(36, 59, 83, 0.08);
 }
 
 /* ICON BERHASIL */
-/* Icon centang sebagai tanda pengajuan berhasil */
 .success-icon {
-  width: 65px; /* Lebar icon */
-  height: 65px; /* Tinggi icon */
-  margin: 0 auto 20px; /* Posisi tengah dan jarak ke bawah */
-  display: flex; /* Menggunakan Flexbox */
-  align-items: center; /* Menempatkan icon di tengah vertikal */
-  justify-content: center; /* Menempatkan icon di tengah horizontal */
-  background: #e2f3e9; /* Warna background icon */
-  color: #26834e; /* Warna tanda centang */
-  border-radius: 50%; /* Membuat bentuk lingkaran */
-  font-size: 35px; /* Ukuran tanda centang */
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2f3e9;
+  color: #26834e;
+  border-radius: 50%;
+  font-size: 35px;
 }
 
 /* HEADER */
-/* Bagian judul dan pesan pengajuan */
 header {
-  text-align: center; /* Teks berada di tengah */
-  margin-bottom: 30px; /* Jarak header dengan detail */
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-/* Judul Novella */
 header h1 {
-  font-size: 34px; /* Ukuran tulisan */
+  font-size: 34px;
 }
 
-/* Judul Pengajuan Berhasil */
 header h2 {
-  font-size: 23px; /* Ukuran tulisan */
-  margin: 15px 0 8px; /* Jarak atas dan bawah */
+  font-size: 23px;
+  margin: 15px 0 8px;
 }
 
-/* Deskripsi keberhasilan pengajuan */
 header p {
-  font-size: 13px; /* Ukuran teks */
-  color: #718096; /* Warna teks */
-  line-height: 1.7; /* Jarak antar baris */
+  font-size: 13px;
+  color: #718096;
+  line-height: 1.7;
 }
 
 /* DETAIL PEMINJAMAN */
-/* Kotak yang berisi data peminjam dan buku */
 .detail {
-  padding: 25px; /* Jarak isi dengan tepi */
-  background: #f8f7f2; /* Warna background detail */
-  border-radius: 15px; /* Sudut kotak melengkung */
+  padding: 25px;
+  background: #f8f7f2;
+  border-radius: 15px;
 }
 
-/* Judul detail peminjaman */
 .detail h3 {
-  margin-bottom: 20px; /* Jarak judul dengan data */
-  font-size: 18px; /* Ukuran judul */
+  margin-bottom: 20px;
+  font-size: 18px;
 }
 
 /* BARIS DETAIL */
-/* Mengatur susunan label dan nilai setiap data */
 .detail-row {
-  display: flex; /* Menyusun label dan nilai secara fleksibel */
-  justify-content: space-between; /* Label di kiri dan nilai di kanan */
-  gap: 15px; /* Jarak antara label dan nilai */
-  padding: 13px 0; /* Jarak atas dan bawah setiap baris */
-  border-bottom: 1px solid #e2e8ee; /* Garis pemisah antar data */
-  font-size: 13px; /* Ukuran teks */
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2e8ee;
+  font-size: 13px;
 }
 
-/* Label detail seperti Nama, NISN, dan Email */
 .detail-row span {
-  color: #718096; /* Warna label */
+  color: #718096;
 }
 
-/* Nilai detail peminjaman */
 .detail-row strong {
-  max-width: 60%; /* Batas lebar nilai */
-  text-align: right; /* Teks rata kanan */
-  overflow-wrap: anywhere; /* Memotong baris jika teks terlalu panjang */
+  max-width: 60%;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 /* STATUS PEMINJAMAN */
-/* Kotak yang menampilkan status pengajuan */
 .status-box {
-  display: flex; /* Menggunakan Flexbox */
-  flex-direction: column; /* Status disusun vertikal */
-  gap: 8px; /* Jarak antara label dan status */
-  margin-top: 20px; /* Jarak dari detail sebelumnya */
-  padding: 17px; /* Jarak isi dengan tepi kotak */
-  background: #e8edf2; /* Warna background status */
-  border-radius: 10px; /* Sudut kotak melengkung */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 17px;
+  background: #e8edf2;
+  border-radius: 10px;
 }
 
-/* Label status pengajuan */
 .status-box span {
-  font-size: 12px; /* Ukuran teks */
-  color: #718096; /* Warna label */
+  font-size: 12px;
+  color: #718096;
 }
 
-/* Isi status pengajuan */
 .status-box strong {
-  font-size: 15px; /* Ukuran tulisan status */
+  font-size: 15px;
 }
 
 /* ALASAN PENOLAKAN */
-/* Menampilkan alasan jika pengajuan ditolak */
 .reason {
-  margin-top: 12px; /* Jarak dari status */
-  color: #b43a3a; /* Warna teks merah */
-  font-size: 13px; /* Ukuran teks */
+  margin-top: 12px;
+  color: #b43a3a;
+  font-size: 13px;
 }
 
 /* BUTTON */
-/* Mengatur susunan seluruh tombol */
 .buttons {
-  display: flex; /* Menggunakan Flexbox */
-  flex-direction: column; /* Tombol disusun vertikal */
-  gap: 12px; /* Jarak antar tombol */
-  margin-top: 25px; /* Jarak tombol dari detail */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
 }
 
-/* Mengatur tampilan link agar terlihat seperti tombol */
 .buttons a {
-  padding: 14px; /* Jarak teks dengan tepi tombol */
-  text-align: center; /* Teks berada di tengah */
-  text-decoration: none; /* Menghilangkan garis bawah link */
-  border-radius: 10px; /* Sudut tombol melengkung */
-  font-size: 14px; /* Ukuran teks */
-  font-weight: 600; /* Ketebalan teks */
+  padding: 14px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Tombol utama Ajukan Lagi */
 .primary-btn {
-  background: #243b53; /* Background tombol */
-  color: #ffffff; /* Warna teks */
+  background: #243b53;
+  color: #ffffff;
 }
 
-/* Tombol sekunder */
 .secondary-btn {
-  background: #e8edf2; /* Background tombol */
-  color: #243b53; /* Warna teks */
+  background: #e8edf2;
+  color: #243b53;
 }
 
-/* Efek hover pada semua tombol */
 .buttons a:hover {
-  opacity: 0.85; /* Membuat tombol sedikit transparan */
+  opacity: 0.85;
 }
 
 /* FOOTER */
-/* Bagian bawah halaman */
 .footer {
-  margin-top: 30px; /* Jarak footer dari tombol */
-  text-align: center; /* Teks berada di tengah */
-  color: #8997a5; /* Warna teks */
-  font-size: 11px; /* Ukuran teks */
+  margin-top: 30px;
+  text-align: center;
+  color: #8997a5;
+  font-size: 11px;
 }
 
 /* RESPONSIVE */
-/* Mengatur tampilan saat lebar layar maksimal 550px */
 @media (max-width: 550px) {
   .container {
-    padding: 25px 18px; /* Mengurangi padding container */
+    padding: 25px 18px;
   }
 
   .detail {
-    padding: 18px; /* Mengurangi padding detail */
+    padding: 18px;
   }
 
-  /* Label dan nilai detail disusun ke bawah pada layar kecil */
   .detail-row {
-    flex-direction: column; /* Menyusun label dan nilai vertikal */
-    gap: 5px; /* Jarak label dengan nilai */
+    flex-direction: column;
+    gap: 5px;
   }
 
-  /* Mengatur nilai detail agar menyesuaikan layar HP */
   .detail-row strong {
-    max-width: 100%; /* Lebar nilai mengikuti container */
-    text-align: left; /* Teks rata kiri */
+    max-width: 100%;
+    text-align: left;
   }
 }
