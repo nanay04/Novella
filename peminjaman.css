@@ -1,9 +1,11 @@
+/* Mengatur semua elemen agar margin dan padding dimulai dari 0 */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Mengatur tampilan dasar halaman */
 body {
   font-family: "Outfit", sans-serif;
   background: #f8f7f2;
@@ -11,6 +13,7 @@ body {
   padding: 35px 20px;
 }
 
+/* Container utama untuk membungkus seluruh konten */
 .container {
   max-width: 1050px;
   margin: auto;
@@ -20,20 +23,24 @@ body {
   box-shadow: 0 10px 35px rgba(36, 59, 83, 0.08);
 }
 
+/* Mengatur header agar teks berada di tengah */
 header {
   text-align: center;
   margin-bottom: 30px;
 }
 
+/* Mengatur ukuran judul utama */
 header h1 {
   font-size: 36px;
 }
 
+/* Mengatur ukuran subjudul dan jarak dari judul utama */
 header h2 {
   font-size: 25px;
   margin-top: 12px;
 }
 
+/* Mengatur tampilan teks deskripsi pada header */
 header p {
   font-size: 13px;
   color: #718096;
@@ -41,6 +48,7 @@ header p {
   line-height: 1.7;
 }
 
+/* Membuat navigasi menggunakan Flexbox */
 .navigation {
   display: flex;
   justify-content: center;
@@ -49,6 +57,7 @@ header p {
   margin-bottom: 30px;
 }
 
+/* Mengatur tampilan tombol navigasi */
 .navigation a {
   padding: 11px 18px;
   background: #243b53;
@@ -58,10 +67,12 @@ header p {
   font-size: 13px;
 }
 
+/* Mengubah warna tombol ketika kursor diarahkan ke tombol */
 .navigation a:hover {
   background: #405a75;
 }
 
+/* Membuat ringkasan status dalam 4 kolom menggunakan Grid */
 .status-summary {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -69,6 +80,7 @@ header p {
   margin-bottom: 35px;
 }
 
+/* Mengatur tampilan setiap kotak ringkasan status */
 .status-summary div {
   padding: 22px 12px;
   background: #e8edf2;
@@ -76,21 +88,25 @@ header p {
   text-align: center;
 }
 
+/* Mengatur ukuran angka pada ringkasan */
 .status-summary h3 {
   font-size: 25px;
   margin-bottom: 5px;
 }
 
+/* Mengatur teks keterangan ringkasan */
 .status-summary p {
   font-size: 12px;
   color: #718096;
 }
 
+/* Mengatur judul bagian daftar peminjaman */
 .list-section h3 {
   font-size: 20px;
   margin-bottom: 18px;
 }
 
+/* Membuat card untuk setiap data peminjaman */
 .status-card {
   padding: 22px;
   margin-bottom: 15px;
@@ -99,11 +115,13 @@ header p {
   border-radius: 13px;
 }
 
+/* Mengatur judul nama peminjam pada card */
 .status-card h4 {
   font-size: 17px;
   margin-bottom: 10px;
 }
 
+/* Mengatur teks informasi pada card peminjaman */
 .status-card p {
   font-size: 13px;
   line-height: 1.8;
@@ -111,6 +129,7 @@ header p {
   overflow-wrap: anywhere;
 }
 
+/* Membuat label status berbentuk kapsul */
 .status-label {
   display: inline-block;
   margin-top: 13px;
@@ -122,11 +141,13 @@ header p {
   font-weight: 600;
 }
 
+/* Memberikan warna khusus pada alasan penolakan */
 .reason {
   color: #b43a3a !important;
   margin-top: 8px;
 }
 
+/* Tampilan ketika belum ada data peminjaman */
 .empty {
   padding: 30px;
   text-align: center;
@@ -136,6 +157,7 @@ header p {
   font-size: 14px;
 }
 
+/* Mengatur bagian footer */
 footer {
   margin-top: 35px;
   padding-top: 18px;
@@ -145,19 +167,24 @@ footer {
   font-size: 12px;
 }
 
+/* Responsive: menyesuaikan tampilan pada layar maksimal 700px */
 @media (max-width: 700px) {
+  /* Mengurangi padding container pada layar kecil */
   .container {
     padding: 25px 18px;
   }
 
+  /* Mengubah ringkasan menjadi 2 kolom */
   .status-summary {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Mengubah navigasi menjadi vertikal */
   .navigation {
     flex-direction: column;
   }
 
+  /* Membuat teks tombol navigasi berada di tengah */
   .navigation a {
     text-align: center;
   }

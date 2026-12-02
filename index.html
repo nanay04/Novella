@@ -3,287 +3,430 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Peminjaman Buku | Novella</title>
+    <title>Form Peminjaman | Novella</title>
     <link rel="stylesheet" href="index.css" />
   </head>
   <body>
     <div class="container">
       <header class="header">
-        <h1>Novella.</h1>
-        <h3>Every book holds a story.</h3>
-        <p>Selamat datang di Novella Library</p>
+        <a href="katalog.html" class="logo">Novella.</a>
+        <p>Formulir Peminjaman Buku</p>
       </header>
 
-      <section class="intro">
-        <h2>Form Peminjaman Buku</h2>
-        <p>
-          Silakan lengkapi data berikut untuk mengajukan peminjaman buku di
-          perpustakaan Novella.
-        </p>
-      </section>
-
-      <form id="formPeminjaman">
-        <h3 class="section-title">Identitas Peminjam</h3>
-
-        <div class="form-group">
-          <label for="nama">Nama Lengkap</label>
-          <input
-            type="text"
-            id="nama"
-            placeholder="Masukkan nama lengkap"
-            required
-          />
+      <main class="form-container">
+        <div class="intro">
+          <h1>Form Peminjaman Buku</h1>
+          <p>Lengkapi data diri dan pilih buku yang ingin kamu pinjam.</p>
         </div>
 
-        <div class="form-group">
-          <label for="nisn">Nomor Induk Siswa Nasional (NISN)</label>
-          <input
-            type="text"
-            id="nisn"
-            placeholder="Masukkan 10 digit NISN"
-            maxlength="10"
-            inputmode="numeric"
-            pattern="[0-9]{10}"
-            required
-          />
-          <small>NISN harus terdiri dari 10 angka.</small>
-        </div>
+        <form id="formPeminjaman">
+          <section class="form-section">
+            <h2>Informasi Peminjam</h2>
 
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="Masukkan alamat email"
-            required
-          />
-        </div>
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input
+                type="text"
+                id="nama"
+                name="nama"
+                placeholder="Masukkan nama lengkap"
+                required
+              />
+            </div>
 
-        <h3 class="section-title">Pilihan Buku</h3>
-        <p class="description">Kamu dapat memilih lebih dari satu buku.</p>
+            <div class="form-group">
+              <label for="nisn">Nomor Induk Siswa Nasional (NISN)</label>
+              <input
+                type="text"
+                id="nisn"
+                name="nisn"
+                placeholder="Masukkan 10 digit NISN"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                inputmode="numeric"
+                required
+              />
+            </div>
 
-        <div class="book-list">
-          <label class="book-option">
-            <input
-              type="checkbox"
-              name="buku"
-              value="The Psychology of Money"
-            />
-            <span
-              ><strong>The Psychology of Money</strong
-              ><small>Morgan Housel</small></span
-            >
-          </label>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Masukkan alamat email"
+                required
+              />
+            </div>
+          </section>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="Laut Bercerita" />
-            <span
-              ><strong>Laut Bercerita</strong
-              ><small>Leila S. Chudori</small></span
-            >
-          </label>
+          <section class="form-section">
+            <h2>Pilih Buku</h2>
+            <p class="section-info">
+              Kamu dapat memilih lebih dari satu buku. Stok akan berkurang
+              setelah pengajuan disetujui.
+            </p>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="Negeri 5 Menara" />
-            <span
-              ><strong>Negeri 5 Menara</strong><small>Ahmad Fuadi</small></span
-            >
-          </label>
+            <div class="book-list" id="daftarPilihanBuku">
+              <label class="book-option">
+                <input
+                  type="checkbox"
+                  name="buku"
+                  value="The Psychology of Money"
+                />
+                <span>The Psychology of Money</span>
+                <small data-stok="The Psychology of Money"></small>
+              </label>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="Perahu Kertas" />
-            <span
-              ><strong>Perahu Kertas</strong><small>Dee Lestari</small></span
-            >
-          </label>
+              <label class="book-option">
+                <input type="checkbox" name="buku" value="Laut Bercerita" />
+                <span>Laut Bercerita</span>
+                <small data-stok="Laut Bercerita"></small>
+              </label>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="5 cm" />
-            <span><strong>5 cm</strong><small>Donny Dhirgantoro</small></span>
-          </label>
+              <label class="book-option">
+                <input type="checkbox" name="buku" value="Negeri 5 Menara" />
+                <span>Negeri 5 Menara</span>
+                <small data-stok="Negeri 5 Menara"></small>
+              </label>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="Laskar Pelangi" />
-            <span
-              ><strong>Laskar Pelangi</strong><small>Andrea Hirata</small></span
-            >
-          </label>
+              <label class="book-option">
+                <input type="checkbox" name="buku" value="Perahu Kertas" />
+                <span>Perahu Kertas</span>
+                <small data-stok="Perahu Kertas"></small>
+              </label>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="Hujan" />
-            <span><strong>Hujan</strong><small>Tere Liye</small></span>
-          </label>
+              <label class="book-option">
+                <input type="checkbox" name="buku" value="5 cm" />
+                <span>5 cm</span>
+                <small data-stok="5 cm"></small>
+              </label>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="Sang Pemimpi" />
-            <span
-              ><strong>Sang Pemimpi</strong><small>Andrea Hirata</small></span
-            >
-          </label>
+              <label class="book-option">
+                <input type="checkbox" name="buku" value="Laskar Pelangi" />
+                <span>Laskar Pelangi</span>
+                <small data-stok="Laskar Pelangi"></small>
+              </label>
 
-          <label class="book-option">
-            <input type="checkbox" name="buku" value="The Mountain Is You" />
-            <span
-              ><strong>The Mountain Is You</strong
-              ><small>Brianna Wiest</small></span
-            >
-          </label>
+              <label class="book-option">
+                <input type="checkbox" name="buku" value="Hujan" />
+                <span>Hujan</span>
+                <small data-stok="Hujan"></small>
+              </label>
 
-          <label class="book-option">
-            <input
-              type="checkbox"
-              name="buku"
-              value="Seporsi Mie Ayam Sebelum Mati"
-            />
-            <span
-              ><strong>Seporsi Mie Ayam Sebelum Mati</strong
-              ><small>Brian Khrisna</small></span
-            >
-          </label>
-        </div>
+              <label class="book-option">
+                <input type="checkbox" name="buku" value="Sang Pemimpi" />
+                <span>Sang Pemimpi</span>
+                <small data-stok="Sang Pemimpi"></small>
+              </label>
 
-        <h3 class="section-title">Jadwal Peminjaman</h3>
+              <label class="book-option">
+                <input
+                  type="checkbox"
+                  name="buku"
+                  value="The Mountain Is You"
+                />
+                <span>The Mountain Is You</span>
+                <small data-stok="The Mountain Is You"></small>
+              </label>
 
-        <div class="date-container">
-          <div class="form-group">
-            <label for="tanggalPinjam">Tanggal Peminjaman</label>
-            <input type="date" id="tanggalPinjam" required />
+              <label class="book-option">
+                <input
+                  type="checkbox"
+                  name="buku"
+                  value="Seporsi Mie Ayam Sebelum Mati"
+                />
+                <span>Seporsi Mie Ayam Sebelum Mati</span>
+                <small data-stok="Seporsi Mie Ayam Sebelum Mati"></small>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2>Waktu Peminjaman</h2>
+
+            <div class="form-group">
+              <label for="tanggalPinjam">Tanggal Peminjaman</label>
+              <input
+                type="date"
+                id="tanggalPinjam"
+                name="tanggalPinjam"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="tanggalKembali">Batas Pengembalian</label>
+              <input
+                type="date"
+                id="tanggalKembali"
+                name="tanggalKembali"
+                readonly
+                required
+              />
+              <small class="input-info">Masa peminjaman adalah 7 hari.</small>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2>Catatan Tambahan</h2>
+
+            <div class="form-group">
+              <label for="catatan">Catatan (Opsional)</label>
+              <textarea
+                id="catatan"
+                name="catatan"
+                rows="4"
+                placeholder="Tambahkan catatan jika diperlukan..."
+              ></textarea>
+            </div>
+          </section>
+
+          <div class="rules">
+            <h3>Ketentuan Peminjaman</h3>
+            <ul>
+              <li>Pastikan data diri yang dimasukkan sudah benar.</li>
+              <li>Peminjaman dapat dilakukan untuk lebih dari satu buku.</li>
+              <li>Masa peminjaman buku adalah 7 hari.</li>
+              <li>Buku harus dikembalikan sesuai batas waktu.</li>
+              <li>Pengajuan akan diperiksa sebelum disetujui.</li>
+            </ul>
           </div>
 
-          <div class="form-group">
-            <label for="tanggalKembali">Tanggal Pengembalian</label>
-            <input type="date" id="tanggalKembali" readonly required />
-            <small>Lama peminjaman maksimal 7 hari.</small>
+          <div class="form-buttons">
+            <button type="submit" class="submit-button">Kirim Pengajuan</button>
+            <button type="reset" class="reset-button">Reset</button>
           </div>
-        </div>
+        </form>
+      </main>
 
-        <h3 class="section-title">Catatan Tambahan</h3>
-
-        <div class="form-group">
-          <label for="catatan">Catatan (Opsional)</label>
-          <textarea
-            id="catatan"
-            rows="5"
-            placeholder="Tuliskan catatan tambahan jika ada..."
-          ></textarea>
-        </div>
-
-        <div class="rules">
-          <h3>Ketentuan Peminjaman</h3>
-          <p>
-            Peminjam dapat memilih lebih dari satu buku dalam satu pengajuan.
-          </p>
-          <p>Lama peminjaman maksimal 7 hari.</p>
-          <p>Buku wajib dikembalikan sesuai tanggal yang ditentukan.</p>
-          <p>Pengajuan harus menunggu persetujuan petugas.</p>
-          <p>Periksa status peminjaman secara berkala.</p>
-        </div>
-
-        <div class="button-group">
-          <button type="submit" class="submit-btn">Ajukan Peminjaman</button>
-          <button type="reset" class="reset-btn">Reset</button>
-        </div>
-
-        <a href="crud.html" class="manage-btn"
-          >Lihat Detail & Kelola Peminjaman</a
-        >
-
-        <p class="footer-text">Thank you for choosing Novella Library.</p>
-      </form>
+      <footer>
+        <p>© 2026 Novella. All Rights Reserved.</p>
+      </footer>
     </div>
 
     <script>
-      const form = document.getElementById("formPeminjaman");
-      const tanggalPinjam = document.getElementById("tanggalPinjam");
-      const tanggalKembali = document.getElementById("tanggalKembali");
+      // Daftar judul buku
+      const daftarBuku = [
+        "The Psychology of Money",
+        "Laut Bercerita",
+        "Negeri 5 Menara",
+        "Perahu Kertas",
+        "5 cm",
+        "Laskar Pelangi",
+        "Hujan",
+        "Sang Pemimpi",
+        "The Mountain Is You",
+        "Seporsi Mie Ayam Sebelum Mati",
+      ];
 
-      function formatTanggal(tanggal) {
-        const tahun = tanggal.getFullYear();
-        const bulan = String(tanggal.getMonth() + 1).padStart(2, "0");
-        const hari = String(tanggal.getDate()).padStart(2, "0");
+      // Mengambil stok dari localStorage
+      function ambilStok() {
+        let stok = JSON.parse(localStorage.getItem("novellaStokBuku"));
 
-        return tahun + "-" + bulan + "-" + hari;
+        // Jika data stok belum tersedia, buat stok awal 5
+        if (!stok) {
+          stok = {};
+
+          daftarBuku.forEach(function (judul) {
+            stok[judul] = 5;
+          });
+
+          localStorage.setItem("novellaStokBuku", JSON.stringify(stok));
+        }
+
+        // Memastikan setiap judul memiliki data stok
+        daftarBuku.forEach(function (judul) {
+          if (typeof stok[judul] !== "number") {
+            stok[judul] = 5;
+          }
+        });
+
+        localStorage.setItem("novellaStokBuku", JSON.stringify(stok));
+
+        return stok;
       }
 
+      // Menampilkan jumlah stok di pilihan buku
+      function tampilkanStok() {
+        const stok = ambilStok();
+
+        document.querySelectorAll("[data-stok]").forEach(function (elemen) {
+          const judul = elemen.dataset.stok;
+          const jumlah = stok[judul];
+
+          elemen.textContent =
+            jumlah > 0 ? "Stok tersedia: " + jumlah : "Stok habis";
+
+          const checkbox = elemen.parentElement.querySelector("input");
+
+          checkbox.disabled = jumlah <= 0;
+
+          if (jumlah <= 0) {
+            elemen.parentElement.classList.add("unavailable");
+          } else {
+            elemen.parentElement.classList.remove("unavailable");
+          }
+        });
+      }
+
+      // Mengisi tanggal hari ini secara otomatis
+      function aturTanggal() {
+        const tanggalPinjam = document.getElementById("tanggalPinjam");
+        const tanggalKembali = document.getElementById("tanggalKembali");
+
+        const hariIni = new Date();
+        const tahun = hariIni.getFullYear();
+        const bulan = String(hariIni.getMonth() + 1).padStart(2, "0");
+        const hari = String(hariIni.getDate()).padStart(2, "0");
+
+        const tanggalHariIni = tahun + "-" + bulan + "-" + hari;
+
+        tanggalPinjam.value = tanggalHariIni;
+        tanggalPinjam.min = tanggalHariIni;
+
+        hitungTanggalKembali();
+      }
+
+      // Menghitung tanggal pengembalian, yaitu 7 hari setelah peminjaman
       function hitungTanggalKembali() {
-        if (!tanggalPinjam.value) {
+        const tanggalPinjam = document.getElementById("tanggalPinjam").value;
+        const tanggalKembali = document.getElementById("tanggalKembali");
+
+        if (!tanggalPinjam) {
           tanggalKembali.value = "";
           return;
         }
 
-        const tanggal = new Date(tanggalPinjam.value + "T00:00:00");
+        const tanggal = new Date(tanggalPinjam + "T00:00:00");
         tanggal.setDate(tanggal.getDate() + 7);
 
-        tanggalKembali.value = formatTanggal(tanggal);
+        const tahun = tanggal.getFullYear();
+        const bulan = String(tanggal.getMonth() + 1).padStart(2, "0");
+        const hari = String(tanggal.getDate()).padStart(2, "0");
+
+        tanggalKembali.value = tahun + "-" + bulan + "-" + hari;
       }
 
-      const hariIni = new Date();
-      hariIni.setHours(0, 0, 0, 0);
+      // Memilih buku otomatis berdasarkan parameter URL dari katalog
+      function pilihBukuDariKatalog() {
+        const parameter = new URLSearchParams(window.location.search);
+        const judulBuku = parameter.get("buku");
 
-      tanggalPinjam.min = formatTanggal(hariIni);
-      tanggalPinjam.value = formatTanggal(hariIni);
+        if (!judulBuku) return;
 
-      hitungTanggalKembali();
-
-      tanggalPinjam.addEventListener("change", function () {
-        const pilihan = new Date(tanggalPinjam.value + "T00:00:00");
-
-        if (pilihan < hariIni) {
-          alert("Tanggal peminjaman tidak boleh sebelum hari ini.");
-          tanggalPinjam.value = formatTanggal(hariIni);
-        }
-
-        hitungTanggalKembali();
-      });
-
-      form.addEventListener("reset", function () {
-        setTimeout(function () {
-          tanggalPinjam.value = formatTanggal(new Date());
-          hitungTanggalKembali();
-        }, 0);
-      });
-
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        const bukuTerpilih = document.querySelectorAll(
-          'input[name="buku"]:checked',
+        const checkbox = document.querySelector(
+          'input[name="buku"][value="' + CSS.escape(judulBuku) + '"]',
         );
 
-        if (bukuTerpilih.length === 0) {
-          alert("Silakan pilih minimal satu buku.");
-          return;
+        if (checkbox && !checkbox.disabled) {
+          checkbox.checked = true;
         }
+      }
 
-        const daftarBuku = [];
+      // Menyimpan pengajuan peminjaman
+      document
+        .getElementById("formPeminjaman")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
 
-        bukuTerpilih.forEach(function (item) {
-          daftarBuku.push(item.value);
+          const nama = document.getElementById("nama").value.trim();
+          const nisn = document.getElementById("nisn").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const tanggalPinjam = document.getElementById("tanggalPinjam").value;
+          const tanggalKembali =
+            document.getElementById("tanggalKembali").value;
+          const catatan = document.getElementById("catatan").value.trim();
+
+          const checkboxBuku = document.querySelectorAll(
+            'input[name="buku"]:checked',
+          );
+
+          const buku = [];
+
+          checkboxBuku.forEach(function (item) {
+            buku.push(item.value);
+          });
+
+          if (buku.length === 0) {
+            alert("Silakan pilih minimal satu buku.");
+            return;
+          }
+
+          // Memeriksa stok terbaru sebelum pengajuan disimpan
+          const stok = ambilStok();
+
+          for (let i = 0; i < buku.length; i++) {
+            if (stok[buku[i]] <= 0) {
+              alert(
+                "Stok buku " +
+                  buku[i] +
+                  " sudah habis. Silakan pilih buku lain.",
+              );
+              tampilkanStok();
+              return;
+            }
+          }
+
+          if (
+            new Date(tanggalPinjam + "T00:00:00") <
+            new Date(new Date().toDateString())
+          ) {
+            alert("Tanggal peminjaman tidak boleh sebelum hari ini.");
+            return;
+          }
+
+          const dataBaru = {
+            id: Date.now(),
+            nama: nama,
+            nisn: nisn,
+            email: email,
+            buku: buku,
+            tanggalPinjam: tanggalPinjam,
+            tanggalKembali: tanggalKembali,
+            catatan: catatan,
+            status: "Menunggu Persetujuan",
+            alasan: "",
+            stokDipotong: false,
+            stokDikembalikan: false,
+          };
+
+          // Mengambil data pengajuan sebelumnya
+          const dataLama =
+            JSON.parse(localStorage.getItem("novellaPeminjaman")) || [];
+
+          dataLama.push(dataBaru);
+
+          // Menyimpan pengajuan
+          localStorage.setItem("novellaPeminjaman", JSON.stringify(dataLama));
+
+          // Menyimpan ID pengajuan terakhir
+          localStorage.setItem("novellaPengajuanTerakhir", dataBaru.id);
+
+          alert("Pengajuan peminjaman berhasil dikirim!");
+
+          // Berpindah ke halaman hasil pengajuan
+          window.location.href = "output-peminjaman.html";
         });
 
-        const data = {
-          id: Date.now(),
-          nama: document.getElementById("nama").value.trim(),
-          nisn: document.getElementById("nisn").value.trim(),
-          email: document.getElementById("email").value.trim(),
-          buku: daftarBuku,
-          tanggalPinjam: tanggalPinjam.value,
-          tanggalKembali: tanggalKembali.value,
-          catatan: document.getElementById("catatan").value.trim(),
-          status: "Menunggu Persetujuan",
-          alasan: "",
-        };
+      // Mengatur ulang form setelah tombol reset ditekan
+      document
+        .getElementById("formPeminjaman")
+        .addEventListener("reset", function () {
+          setTimeout(function () {
+            aturTanggal();
+            tampilkanStok();
+          }, 0);
+        });
 
-        let daftar =
-          JSON.parse(localStorage.getItem("novellaPeminjaman")) || [];
+      // Menjalankan fungsi ketika halaman dibuka
+      tampilkanStok();
+      aturTanggal();
+      pilihBukuDariKatalog();
 
-        daftar.push(data);
-
-        localStorage.setItem("novellaPeminjaman", JSON.stringify(daftar));
-        localStorage.setItem("novellaPengajuanTerakhir", data.id);
-
-        window.location.href = "output-peminjaman.html";
-      });
+      document
+        .getElementById("tanggalPinjam")
+        .addEventListener("change", hitungTanggalKembali);
     </script>
   </body>
 </html>

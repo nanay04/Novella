@@ -1,250 +1,304 @@
+/* RESET: mengatur semua elemen agar memiliki pengaturan awal yang sama */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Outfit", sans-serif;
+  margin: 0; /* Menghilangkan jarak luar bawaan */
+  padding: 0; /* Menghilangkan jarak dalam bawaan */
+  box-sizing: border-box; /* Ukuran elemen termasuk padding dan border */
+  font-family: "Outfit", sans-serif; /* Mengatur jenis font seluruh website */
 }
 
+/* BODY: mengatur tampilan dasar halaman */
 body {
-  background-color: #f8f7f2;
-  color: #243b53;
+  background-color: #f8f7f2; /* Warna latar belakang halaman */
+  color: #243b53; /* Warna teks utama */
 }
 
+/* CONTAINER: membungkus sidebar dan konten utama */
 .container {
-  display: flex;
-  min-height: 100vh;
+  display: flex; /* Membuat sidebar dan konten berdampingan */
+  min-height: 100vh; /* Tinggi minimal mengikuti layar browser */
 }
 
-/* SIDEBAR */
+/* ================= SIDEBAR ================= */
+
+/* Mengatur tampilan sidebar atau menu samping */
 .sidebar {
-  width: 240px;
-  height: 100vh;
-  background-color: #243b53;
-  color: #ffffff;
-  padding: 30px 22px;
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  flex-shrink: 0;
+  width: 240px; /* Lebar sidebar */
+  height: 100vh; /* Tinggi sidebar mengikuti layar */
+  background-color: #243b53; /* Warna latar sidebar */
+  color: #ffffff; /* Warna tulisan sidebar */
+  padding: 30px 22px; /* Jarak isi dari tepi sidebar */
+  display: flex; /* Mengaktifkan Flexbox */
+  flex-direction: column; /* Menyusun isi sidebar secara vertikal */
+  position: sticky; /* Sidebar tetap menempel saat halaman digulir */
+  top: 0; /* Posisi menempel dari bagian paling atas */
+  flex-shrink: 0; /* Mencegah sidebar mengecil */
 }
 
+/* Mengatur ukuran tulisan nama Novella */
 .logo h2 {
-  font-size: 27px;
+  font-size: 27px; /* Ukuran font logo */
 }
 
+/* Mengatur warna titik pada logo Novella */
 .logo h2 span {
-  color: #b8c9da;
+  color: #b8c9da; /* Warna titik logo */
 }
 
+/* Mengatur deskripsi di bawah logo */
 .logo p {
-  font-size: 12px;
-  color: #d1dce7;
-  margin-top: 3px;
+  font-size: 12px; /* Ukuran tulisan deskripsi */
+  color: #d1dce7; /* Warna tulisan */
+  margin-top: 3px; /* Jarak dari logo */
 }
 
+/* Mengatur jarak menu dari bagian logo */
 .menu {
-  margin-top: 55px;
+  margin-top: 55px; /* Jarak bagian menu dari atas */
 }
 
+/* Mengatur tulisan MENU UTAMA */
 .menu-title {
-  font-size: 11px;
-  color: #b8c9da;
-  margin-bottom: 15px;
+  font-size: 11px; /* Ukuran tulisan */
+  color: #b8c9da; /* Warna tulisan */
+  margin-bottom: 15px; /* Jarak bawah judul menu */
 }
 
+/* Mengatur tampilan link menu dan logout */
 .menu a,
 .logout a {
-  display: block;
-  text-decoration: none;
-  color: #ffffff;
-  padding: 12px;
-  margin-bottom: 8px;
-  border-radius: 7px;
-  font-size: 14px;
+  display: block; /* Link menjadi elemen blok */
+  text-decoration: none; /* Menghilangkan garis bawah link */
+  color: #ffffff; /* Warna teks link */
+  padding: 12px; /* Jarak dalam link */
+  margin-bottom: 8px; /* Jarak antar link */
+  border-radius: 7px; /* Membulatkan sudut link */
+  font-size: 14px; /* Ukuran tulisan */
 }
 
+/* Memberikan warna pada menu saat diarahkan kursor
+   dan pada menu halaman yang sedang aktif */
 .menu a:hover,
 .menu a.active {
-  background-color: #405a75;
+  background-color: #405a75; /* Warna latar menu */
 }
 
-/* LOGOUT */
+/* ================= LOGOUT ================= */
+
+/* Mengatur posisi logout agar berada di bagian bawah sidebar */
 .logout {
-  margin-top: auto;
+  margin-top: auto; /* Mendorong logout ke bagian paling bawah */
 }
 
+/* Mengatur garis pemisah pada bagian logout */
 .logout hr {
-  border: none;
-  border-top: 1px solid #52677d;
-  margin-bottom: 15px;
+  border: none; /* Menghilangkan border bawaan */
+  border-top: 1px solid #52677d; /* Membuat garis bagian atas */
+  margin-bottom: 15px; /* Jarak garis dengan link logout */
 }
 
+/* Menghilangkan margin bawah pada link logout */
 .logout a {
-  margin-bottom: 0;
+  margin-bottom: 0; /* Mengatur margin bawah menjadi 0 */
 }
 
+/* Memberikan efek hover pada link logout */
 .logout a:hover {
-  background-color: #405a75;
+  background-color: #405a75; /* Warna saat kursor diarahkan */
 }
 
-/* KONTEN */
+/* ================= KONTEN ================= */
+
+/* Mengatur bagian konten utama dashboard */
 .content {
-  flex: 1;
-  padding: 30px 40px;
-  min-width: 0;
+  flex: 1; /* Mengisi sisa ruang di sebelah sidebar */
+  padding: 30px 40px; /* Jarak isi dari tepi konten */
+  min-width: 0; /* Mengizinkan konten menyesuaikan lebar */
 }
 
+/* Mengatur jarak bagian topbar dari konten di bawahnya */
 .topbar {
-  margin-bottom: 30px;
+  margin-bottom: 30px; /* Jarak bawah topbar */
 }
 
+/* Mengatur ukuran tulisan judul topbar */
 .topbar h3 {
-  font-size: 24px;
+  font-size: 24px; /* Ukuran font judul */
 }
 
+/* Mengatur deskripsi pada topbar */
 .topbar p {
-  color: #718096;
-  font-size: 14px;
-  margin-top: 5px;
+  color: #718096; /* Warna teks deskripsi */
+  font-size: 14px; /* Ukuran tulisan */
+  margin-top: 5px; /* Jarak dari judul */
 }
 
-/* SAMBUTAN */
+/* ================= SAMBUTAN ================= */
+
+/* Mengatur tampilan welcome section */
 .welcome {
-  background-color: #e8edf2;
-  border-radius: 15px;
-  padding: 55px 45px;
-  margin-bottom: 40px;
+  background-color: #e8edf2; /* Warna latar welcome */
+  border-radius: 15px; /* Membulatkan sudut */
+  padding: 55px 45px; /* Jarak isi dari tepi section */
+  margin-bottom: 40px; /* Jarak bawah section */
 }
 
+/* Mengatur tulisan kecil di atas judul welcome */
 .small-title {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  margin-bottom: 15px;
-  color: #718096;
+  font-size: 12px; /* Ukuran tulisan */
+  font-weight: 600; /* Ketebalan tulisan */
+  letter-spacing: 1px; /* Jarak antar huruf */
+  margin-bottom: 15px; /* Jarak bawah teks */
+  color: #718096; /* Warna teks */
 }
 
+/* Mengatur judul utama pada welcome section */
 .welcome h1 {
-  font-size: 38px;
-  line-height: 1.2;
-  margin-bottom: 15px;
+  font-size: 38px; /* Ukuran judul */
+  line-height: 1.2; /* Jarak antarbaris judul */
+  margin-bottom: 15px; /* Jarak bawah judul */
 }
 
+/* Memilih paragraf di welcome-text yang bukan small-title */
 .welcome-text > p:not(.small-title) {
-  font-size: 15px;
-  color: #64748b;
-  max-width: 480px;
-  line-height: 1.7;
+  font-size: 15px; /* Ukuran tulisan deskripsi */
+  color: #64748b; /* Warna teks */
+  max-width: 480px; /* Batas lebar paragraf */
+  line-height: 1.7; /* Jarak antarbaris */
 }
 
+/* Mengatur tampilan tombol Jelajahi Buku */
 .button {
-  display: inline-block;
-  margin-top: 25px;
-  background-color: #243b53;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 12px 22px;
-  border-radius: 7px;
-  font-size: 14px;
+  display: inline-block; /* Link bisa diatur seperti tombol */
+  margin-top: 25px; /* Jarak dari deskripsi */
+  background-color: #243b53; /* Warna latar tombol */
+  color: #ffffff; /* Warna tulisan tombol */
+  text-decoration: none; /* Menghilangkan garis bawah link */
+  padding: 12px 22px; /* Jarak isi tombol */
+  border-radius: 7px; /* Membulatkan sudut tombol */
+  font-size: 14px; /* Ukuran tulisan */
 }
 
+/* Mengubah warna tombol ketika kursor diarahkan */
 .button:hover {
-  background-color: #405a75;
+  background-color: #405a75; /* Warna hover tombol */
 }
 
-/* INFORMASI */
+/* ================= INFORMASI ================= */
+
+/* Mengatur judul bagian informasi */
 .information h2 {
-  font-size: 22px;
-  margin-bottom: 7px;
+  font-size: 22px; /* Ukuran tulisan judul */
+  margin-bottom: 7px; /* Jarak bawah judul */
 }
 
+/* Mengatur paragraf deskripsi informasi */
 .description {
-  color: #718096;
-  font-size: 14px;
-  margin-bottom: 22px;
+  color: #718096; /* Warna teks */
+  font-size: 14px; /* Ukuran tulisan */
+  margin-bottom: 22px; /* Jarak bawah deskripsi */
 }
 
+/* Mengatur susunan tiga kartu informasi */
 .info-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  display: grid; /* Menggunakan CSS Grid */
+  grid-template-columns: repeat(3, 1fr); /* Membuat 3 kolom sama besar */
+  gap: 18px; /* Jarak antar kartu */
 }
 
+/* Mengatur tampilan setiap kartu informasi */
 .info-card {
-  background-color: #ffffff;
-  padding: 25px;
-  border-radius: 12px;
-  border: 1px solid #e8edf2;
+  background-color: #ffffff; /* Warna latar kartu */
+  padding: 25px; /* Jarak isi dari tepi kartu */
+  border-radius: 12px; /* Membulatkan sudut kartu */
+  border: 1px solid #e8edf2; /* Memberikan garis tepi kartu */
 }
 
+/* Mengatur judul di dalam kartu */
 .info-card h3 {
-  font-size: 17px;
-  margin-bottom: 12px;
+  font-size: 17px; /* Ukuran tulisan judul */
+  margin-bottom: 12px; /* Jarak bawah judul */
 }
 
+/* Mengatur paragraf di dalam kartu */
 .info-card p {
-  font-size: 13px;
-  color: #718096;
-  line-height: 1.7;
-  margin-bottom: 18px;
+  font-size: 13px; /* Ukuran tulisan */
+  color: #718096; /* Warna teks */
+  line-height: 1.7; /* Jarak antarbaris */
+  margin-bottom: 18px; /* Jarak bawah paragraf */
 }
 
+/* Mengatur link di dalam kartu informasi */
 .info-card a {
-  color: #243b53;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
+  color: #243b53; /* Warna tulisan link */
+  font-size: 13px; /* Ukuran tulisan */
+  font-weight: 600; /* Ketebalan tulisan */
+  text-decoration: none; /* Menghilangkan garis bawah */
 }
 
+/* Memberikan garis bawah pada link saat diarahkan */
 .info-card a:hover {
-  text-decoration: underline;
+  text-decoration: underline; /* Menampilkan garis bawah */
 }
 
-/* FOOTER */
+/* ================= FOOTER ================= */
+
+/* Mengatur tampilan bagian footer */
 footer {
-  margin-top: 45px;
-  padding-top: 20px;
-  border-top: 1px solid #e8edf2;
-  color: #718096;
-  font-size: 12px;
+  margin-top: 45px; /* Jarak dari konten atas */
+  padding-top: 20px; /* Jarak isi dari bagian atas */
+  border-top: 1px solid #e8edf2; /* Garis pembatas footer */
+  color: #718096; /* Warna tulisan footer */
+  font-size: 12px; /* Ukuran tulisan */
 }
 
-/* RESPONSIVE */
+/* ================= RESPONSIVE ================= */
+
+/* Responsive untuk layar dengan lebar maksimal 900px,
+   misalnya tablet */
 @media (max-width: 900px) {
+  /* Kartu informasi disusun menjadi satu kolom */
   .info-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* Satu kolom dengan lebar penuh */
   }
 }
 
+/* Responsive untuk layar dengan lebar maksimal 600px,
+   misalnya smartphone */
 @media (max-width: 600px) {
+  /* Sidebar dan konten disusun secara vertikal */
   .container {
-    flex-direction: column;
+    flex-direction: column; /* Mengubah susunan horizontal menjadi vertikal */
   }
 
+  /* Menyesuaikan sidebar untuk layar kecil */
   .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
+    width: 100%; /* Sidebar memenuhi lebar layar */
+    height: auto; /* Tinggi mengikuti isi */
+    position: relative; /* Posisi normal, tidak sticky */
   }
 
+  /* Mengurangi jarak menu pada smartphone */
   .menu {
-    margin-top: 25px;
+    margin-top: 25px; /* Jarak menu dari logo */
   }
 
+  /* Mengatur ulang jarak logout pada smartphone */
   .logout {
-    margin-top: 10px;
+    margin-top: 10px; /* Jarak logout dari menu */
   }
 
+  /* Mengurangi padding konten agar sesuai layar */
   .content {
-    padding: 25px 18px;
+    padding: 25px 18px; /* Jarak tepi konten */
   }
 
+  /* Mengurangi padding welcome section */
   .welcome {
-    padding: 35px 25px;
+    padding: 35px 25px; /* Jarak isi welcome */
   }
 
+  /* Mengecilkan judul welcome agar tidak terlalu besar di HP */
   .welcome h1 {
-    font-size: 29px;
+    font-size: 29px; /* Ukuran judul pada layar kecil */
   }
 }

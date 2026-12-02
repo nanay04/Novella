@@ -14,52 +14,77 @@ body {
 .container {
   max-width: 1250px;
   margin: auto;
-  padding: 35px;
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 10px 35px rgba(36, 59, 83, 0.08);
 }
 
 header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
 header h1 {
-  font-size: 34px;
+  font-size: 32px;
+  margin-bottom: 8px;
 }
 
-header h2 {
-  margin-top: 12px;
-  font-size: 25px;
-}
-
-header p {
-  margin-top: 8px;
+header p,
+.section-description {
   color: #718096;
   font-size: 14px;
 }
 
 .top-actions {
   display: flex;
-  gap: 12px;
+  justify-content: space-between;
   margin-bottom: 25px;
-  flex-wrap: wrap;
 }
 
 .top-actions a {
-  padding: 12px 18px;
-  background: #243b53;
-  color: #ffffff;
   text-decoration: none;
+  padding: 10px 18px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.back-button {
+  background: #e8edf2;
+  color: #243b53;
+}
+
+.catalog-button {
+  background: #243b53;
+  color: white;
 }
 
 .top-actions a:hover {
-  background: #405a75;
+  opacity: 0.8;
 }
 
+.stock-section,
+.loan-section {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 18px rgba(36, 59, 83, 0.06);
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.stock-section h2,
+.loan-section h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.stock-section p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.stock-table-wrapper,
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -68,95 +93,143 @@ header p {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 850px;
+  min-width: 650px;
 }
 
 th {
   background: #243b53;
-  color: #ffffff;
+  color: white;
+  padding: 14px 12px;
   font-size: 13px;
+  font-weight: 500;
   text-align: left;
-  padding: 15px;
 }
 
 td {
-  padding: 14px;
-  border-bottom: 1px solid #e8edf2;
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf0f2;
   font-size: 13px;
-  vertical-align: top;
+  vertical-align: middle;
 }
 
-.status {
+.stock-number {
+  display: inline-block;
+  min-width: 35px;
+  padding: 6px 10px;
+  background: #e8edf2;
+  border-radius: 6px;
+  text-align: center;
   font-weight: 600;
 }
 
-.actions {
-  min-width: 180px;
-}
-
-.actions button {
-  padding: 7px 9px;
-  margin: 3px;
+.edit-stock-button {
+  background: #e8edf2;
+  color: #243b53;
   border: none;
+  padding: 8px 12px;
   border-radius: 6px;
-  color: #ffffff;
-  font-family: "Outfit", sans-serif;
-  font-size: 11px;
   cursor: pointer;
+  font-family: inherit;
 }
 
-.actions button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+.edit-stock-button:hover {
+  background: #d5e0e9;
 }
 
-.approve-btn {
-  background: #27834e;
+.loan-section .section-description {
+  margin-bottom: 18px;
 }
 
-.reject-btn,
-.delete-btn {
-  background: #bd4545;
+.status {
+  display: inline-block;
+  font-weight: 600;
+  color: #243b53;
 }
 
-.borrow-btn {
-  background: #3975a7;
+td small {
+  display: inline-block;
+  margin-top: 5px;
+  color: #718096;
 }
 
-.return-btn {
-  background: #687b8e;
+.reason {
+  max-width: 180px;
+  color: #b45353;
 }
 
-.edit-btn {
-  background: #b18a35;
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 190px;
 }
 
-.empty-message {
+.action-buttons button {
+  border: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.action-buttons button:hover {
+  opacity: 0.8;
+}
+
+.approve-button {
+  background: #dcefe3;
+  color: #27613d;
+}
+
+.reject-button {
+  background: #f8dddd;
+  color: #a33b3b;
+}
+
+.borrowed-button {
+  background: #e2eafa;
+  color: #365b91;
+}
+
+.return-button {
+  background: #dcefe3;
+  color: #27613d;
+}
+
+.edit-button {
+  background: #f5edd6;
+  color: #80651d;
+}
+
+.delete-button {
+  background: #f1e3e3;
+  color: #9a4141;
+}
+
+.empty-data {
   text-align: center;
   padding: 30px;
   color: #718096;
-  font-size: 14px;
-}
-
-footer {
-  margin-top: 30px;
-  padding-top: 18px;
-  border-top: 1px solid #e8edf2;
-  text-align: center;
-  color: #8997a5;
-  font-size: 12px;
 }
 
 @media (max-width: 600px) {
-  .container {
-    padding: 22px 15px;
+  body {
+    padding: 20px 12px;
   }
 
-  .top-actions {
-    flex-direction: column;
+  header h1 {
+    font-size: 25px;
+  }
+
+  .stock-section,
+  .loan-section {
+    padding: 17px;
   }
 
   .top-actions a {
-    text-align: center;
+    padding: 9px 12px;
+    font-size: 12px;
   }
 }

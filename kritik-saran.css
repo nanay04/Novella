@@ -1,362 +1,382 @@
+/* PENGATURAN DASAR */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Outfit", sans-serif;
+  margin: 0; /* Menghilangkan margin bawaan */
+  padding: 0; /* Menghilangkan padding bawaan */
+  box-sizing: border-box; /* Ukuran elemen mencakup padding dan border */
+  font-family: "Outfit", sans-serif; /* Mengatur jenis font */
 }
 
+/* Mengatur tampilan dasar halaman */
 body {
-  background-color: #f8f7f2;
-  color: #243b53;
+  background-color: #f8f7f2; /* Warna background halaman */
+  color: #243b53; /* Warna teks utama */
 }
 
+/* Container utama untuk sidebar dan konten */
 .container {
-  display: flex;
-  min-height: 100vh;
+  display: flex; /* Menyusun elemen secara horizontal */
+  min-height: 100vh; /* Tinggi minimal memenuhi layar */
 }
 
 /* SIDEBAR */
 .sidebar {
-  width: 240px;
-  min-height: 100vh;
-  background-color: #243b53;
-  color: white;
-  padding: 30px 22px;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  width: 240px; /* Lebar sidebar */
+  min-height: 100vh; /* Tinggi minimal satu layar */
+  background-color: #243b53; /* Warna background sidebar */
+  color: white; /* Warna teks sidebar */
+  padding: 30px 22px; /* Jarak isi dengan tepi */
+  display: flex; /* Menggunakan flexbox */
+  flex-direction: column; /* Menyusun isi secara vertikal */
+  flex-shrink: 0; /* Sidebar tidak mengecil */
+  position: sticky; /* Sidebar tetap menempel saat scroll */
+  top: 0; /* Posisi menempel di bagian atas */
+  height: 100vh; /* Tinggi sidebar satu layar */
 }
 
+/* Bagian logo dan deskripsi */
 .logo {
-  margin-bottom: 45px;
+  margin-bottom: 45px; /* Jarak logo dengan menu */
 }
 
+/* Judul logo */
 .logo h2 {
-  font-size: 27px;
-  font-weight: 700;
+  font-size: 27px; /* Ukuran tulisan logo */
+  font-weight: 700; /* Ketebalan tulisan */
 }
 
+/* Deskripsi di bawah logo */
 .logo p {
-  font-size: 12px;
-  color: #bfcbd6;
-  margin-top: 3px;
+  font-size: 12px; /* Ukuran teks */
+  color: #bfcbd6; /* Warna teks */
+  margin-top: 3px; /* Jarak dari logo */
 }
 
+/* Judul menu utama */
 .menu-title {
-  font-size: 11px;
-  color: #aab8c5;
-  letter-spacing: 1px;
-  margin-bottom: 15px;
+  font-size: 11px; /* Ukuran teks */
+  color: #aab8c5; /* Warna teks */
+  letter-spacing: 1px; /* Jarak antar huruf */
+  margin-bottom: 15px; /* Jarak dengan link menu */
 }
 
+/* Mengatur link menu sidebar */
 .menu a {
-  display: block;
-  text-decoration: none;
-  color: #e8edf2;
-  font-size: 14px;
-  padding: 12px 14px;
-  border-radius: 9px;
-  margin-bottom: 8px;
-  transition: 0.3s;
+  display: block; /* Link menjadi elemen blok */
+  text-decoration: none; /* Menghilangkan garis bawah */
+  color: #e8edf2; /* Warna teks link */
+  font-size: 14px; /* Ukuran teks */
+  padding: 12px 14px; /* Jarak isi link */
+  border-radius: 9px; /* Membuat sudut melengkung */
+  margin-bottom: 8px; /* Jarak antar link */
+  transition: 0.3s; /* Perubahan tampilan lebih halus */
 }
 
+/* Efek hover dan menu yang sedang aktif */
 .menu a:hover,
 .menu a.active {
-  background-color: #52677d;
-  color: white;
+  background-color: #52677d; /* Warna background link */
+  color: white; /* Warna teks menjadi putih */
 }
 
+/* LOGOUT */
+/* Mendorong logout ke bagian bawah sidebar */
 .logout {
   margin-top: auto;
 }
 
+/* Garis pemisah pada bagian logout */
 .logout hr {
-  border: none;
-  border-top: 1px solid #52677d;
-  margin-bottom: 15px;
+  border: none; /* Menghilangkan border bawaan */
+  border-top: 1px solid #52677d; /* Membuat garis bagian atas */
+  margin-bottom: 15px; /* Jarak garis dengan link logout */
 }
 
+/* Mengatur link logout */
 .logout a {
-  text-decoration: none;
-  color: #e8edf2;
-  font-size: 14px;
-  padding: 10px 14px;
-  display: block;
+  text-decoration: none; /* Menghilangkan garis bawah */
+  color: #e8edf2; /* Warna teks */
+  font-size: 14px; /* Ukuran teks */
+  padding: 10px 14px; /* Jarak isi link */
+  display: block; /* Link menjadi elemen blok */
 }
 
+/* Efek saat kursor diarahkan ke logout */
 .logout a:hover {
-  color: white;
+  color: white; /* Mengubah warna teks menjadi putih */
 }
 
 /* KONTEN UTAMA */
+/* Bagian halaman di sebelah sidebar */
 .main-content {
-  flex: 1;
-  padding: 40px 50px 25px;
-  min-width: 0;
+  flex: 1; /* Mengisi sisa ruang yang tersedia */
+  padding: 40px 50px 25px; /* Jarak konten dari tepi */
+  min-width: 0; /* Mencegah konten melebar berlebihan */
 }
 
+/* Header halaman */
 .page-header {
-  margin-bottom: 30px;
+  margin-bottom: 30px; /* Jarak header dengan konten */
 }
 
+/* Tulisan kecil di atas judul */
 .subtitle {
-  font-size: 12px;
-  color: #8495a7;
-  letter-spacing: 2px;
-  margin-bottom: 8px;
-  font-weight: 600;
+  font-size: 12px; /* Ukuran teks */
+  color: #8495a7; /* Warna teks */
+  letter-spacing: 2px; /* Jarak antar huruf */
+  margin-bottom: 8px; /* Jarak dengan judul */
+  font-weight: 600; /* Ketebalan teks */
 }
 
+/* Judul halaman */
 .page-header h1 {
-  font-size: 32px;
-  margin-bottom: 8px;
+  font-size: 32px; /* Ukuran judul */
+  margin-bottom: 8px; /* Jarak dengan deskripsi */
 }
 
+/* Deskripsi halaman */
 .header-description {
-  font-size: 14px;
-  color: #718096;
-  line-height: 1.6;
+  font-size: 14px; /* Ukuran teks */
+  color: #718096; /* Warna teks */
+  line-height: 1.6; /* Jarak antar baris */
 }
 
 /* SUSUNAN KONTEN */
+/* Membagi halaman menjadi kolom formulir dan informasi */
 .content-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 25px;
-  align-items: start;
+  display: grid; /* Menggunakan CSS Grid */
+  grid-template-columns: 1.2fr 0.8fr; /* Kolom form lebih lebar dari kolom informasi */
+  gap: 25px; /* Jarak antar kolom */
+  align-items: start; /* Elemen rata di bagian atas */
 }
 
 /* FORMULIR */
+/* Tampilan card form dan card informasi */
 .form-card,
 .info-card {
-  background-color: white;
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 5px 20px rgba(36, 59, 83, 0.06);
+  background-color: white; /* Background putih */
+  border-radius: 16px; /* Sudut card melengkung */
+  padding: 28px; /* Jarak isi card dari tepi */
+  box-shadow: 0 5px 20px rgba(36, 59, 83, 0.06); /* Memberi bayangan */
 }
 
+/* Heading pada formulir */
 .section-heading {
-  margin-bottom: 25px;
+  margin-bottom: 25px; /* Jarak heading dengan form */
 }
 
+/* Judul formulir */
 .section-heading h2 {
-  font-size: 21px;
-  margin-bottom: 7px;
+  font-size: 21px; /* Ukuran judul */
+  margin-bottom: 7px; /* Jarak dengan deskripsi */
 }
 
+/* Deskripsi formulir */
 .section-heading p {
-  font-size: 13px;
-  color: #8495a7;
-  line-height: 1.6;
+  font-size: 13px; /* Ukuran teks */
+  color: #8495a7; /* Warna teks */
+  line-height: 1.6; /* Jarak antar baris */
 }
 
+/* Kelompok input pada formulir */
 .form-group {
-  margin-bottom: 19px;
+  margin-bottom: 19px; /* Jarak antar kelompok input */
 }
 
+/* Label pada input */
 .form-group label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 8px;
+  display: block; /* Label berada pada baris sendiri */
+  font-size: 13px; /* Ukuran teks */
+  font-weight: 600; /* Ketebalan teks */
+  margin-bottom: 8px; /* Jarak label dengan input */
 }
 
+/* Mengatur input, dropdown, dan textarea */
 .form-group input,
 .form-group select,
 .form-group textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #dce3ea;
-  border-radius: 9px;
-  background-color: #ffffff;
-  color: #243b53;
-  font-size: 13px;
-  outline: none;
+  width: 100%; /* Lebar memenuhi card */
+  padding: 12px 14px; /* Jarak isi dengan tepi */
+  border: 1px solid #dce3ea; /* Border input */
+  border-radius: 9px; /* Sudut input melengkung */
+  background-color: #ffffff; /* Background input */
+  color: #243b53; /* Warna teks input */
+  font-size: 13px; /* Ukuran teks */
+  outline: none; /* Menghilangkan outline bawaan */
 }
 
+/* Efek ketika input sedang dipilih atau diklik */
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #52677d;
+  border-color: #52677d; /* Mengubah warna border */
 }
 
+/* Mengatur textarea */
 .form-group textarea {
-  resize: vertical;
-  min-height: 120px;
+  resize: vertical; /* Textarea hanya bisa diubah tinggi */
+  min-height: 120px; /* Tinggi minimal textarea */
 }
 
+/* Warna teks placeholder */
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #aab5c0;
+  color: #aab5c0; /* Warna placeholder */
 }
 
+/* Tombol kirim masukan */
 .submit-button {
-  width: 100%;
-  padding: 13px;
-  border: none;
-  border-radius: 9px;
-  background-color: #243b53;
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
+  width: 100%; /* Lebar tombol memenuhi form */
+  padding: 13px; /* Jarak isi tombol */
+  border: none; /* Menghilangkan border */
+  border-radius: 9px; /* Sudut tombol melengkung */
+  background-color: #243b53; /* Warna background tombol */
+  color: white; /* Warna tulisan */
+  font-size: 14px; /* Ukuran tulisan */
+  font-weight: 600; /* Ketebalan tulisan */
+  cursor: pointer; /* Cursor pointer */
+  transition: 0.3s; /* Transisi perubahan tampilan */
 }
 
+/* Efek hover tombol submit */
 .submit-button:hover {
-  background-color: #52677d;
+  background-color: #52677d; /* Warna tombol saat diarahkan mouse */
 }
 
+/* Pesan ketika masukan berhasil dikirim */
 .success-message {
-  color: #287a58;
-  font-size: 13px;
-  margin-top: 15px;
-  text-align: center;
+  color: #287a58; /* Warna teks hijau */
+  font-size: 13px; /* Ukuran teks */
+  margin-top: 15px; /* Jarak dari tombol */
+  text-align: center; /* Teks berada di tengah */
 }
 
 /* INFORMASI SAMPING */
+/* Kolom yang berisi card tentang dan kontak */
 .information-column {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: flex; /* Menggunakan flexbox */
+  flex-direction: column; /* Card disusun vertikal */
+  gap: 20px; /* Jarak antar card */
 }
 
+/* Mengatur padding card informasi */
 .info-card {
-  padding: 25px;
-}
-
-.info-icon {
-  width: 40px;
-  height: 40px;
-  background-color: #e8edf2;
-  color: #243b53;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  margin-bottom: 18px;
-}
-
-.info-card h2 {
-  font-size: 19px;
-  margin-bottom: 12px;
-}
-
-.info-card p {
-  font-size: 13px;
-  color: #718096;
-  line-height: 1.8;
-  margin-bottom: 12px;
+  padding: 25px; /* Jarak isi dari tepi card */
 }
 
 /* INSTAGRAM */
+/* Link menuju akun Instagram */
 .instagram-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px;
-  margin-top: 18px;
-  background-color: #f3f5f7;
-  border-radius: 10px;
-  text-decoration: none;
-  color: #243b53;
-  transition: 0.3s;
+  display: flex; /* Menyusun ikon dan teks secara fleksibel */
+  align-items: center; /* Elemen rata tengah vertikal */
+  gap: 12px; /* Jarak antar elemen */
+  padding: 13px; /* Jarak isi link dari tepi */
+  margin-top: 18px; /* Jarak dari paragraf sebelumnya */
+  background-color: #f3f5f7; /* Warna background link */
+  border-radius: 10px; /* Sudut link melengkung */
+  text-decoration: none; /* Menghilangkan garis bawah */
+  color: #243b53; /* Warna teks */
+  transition: 0.3s; /* Transisi perubahan tampilan */
 }
 
+/* Efek hover pada link Instagram */
 .instagram-link:hover {
-  background-color: #e8edf2;
+  background-color: #e8edf2; /* Background berubah saat diarahkan */
 }
 
+/* Kotak ikon Instagram */
 .instagram-icon {
-  width: 38px;
-  height: 38px;
-  background-color: #243b53;
-  color: white;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
+  width: 38px; /* Lebar ikon */
+  height: 38px; /* Tinggi ikon */
+  background-color: #243b53; /* Background ikon */
+  color: white; /* Warna ikon */
+  border-radius: 9px; /* Sudut ikon melengkung */
+  display: flex; /* Menggunakan flexbox */
+  align-items: center; /* Ikon rata tengah vertikal */
+  justify-content: center; /* Ikon rata tengah horizontal */
+  font-size: 24px; /* Ukuran ikon */
 }
 
+/* Judul Instagram */
 .instagram-link strong {
-  display: block;
-  font-size: 13px;
+  display: block; /* Berada di baris sendiri */
+  font-size: 13px; /* Ukuran teks */
 }
 
+/* Deskripsi kecil Instagram */
 .instagram-link small {
-  display: block;
-  color: #8495a7;
-  font-size: 11px;
-  margin-top: 3px;
+  display: block; /* Berada di baris sendiri */
+  color: #8495a7; /* Warna teks */
+  font-size: 11px; /* Ukuran teks */
+  margin-top: 3px; /* Jarak dari judul */
 }
 
+/* Tanda panah pada link Instagram */
 .link-arrow {
-  margin-left: auto;
-  font-size: 18px;
+  margin-left: auto; /* Mendorong panah ke ujung kanan */
+  font-size: 18px; /* Ukuran panah */
 }
 
 /* FOOTER */
+/* Bagian bawah halaman */
 .footer {
-  text-align: center;
-  padding-top: 35px;
-  margin-top: 15px;
+  text-align: center; /* Teks berada di tengah */
+  padding-top: 35px; /* Jarak dari atas */
+  margin-top: 15px; /* Jarak dari konten sebelumnya */
 }
 
+/* Teks footer */
 .footer p {
-  font-size: 12px;
-  color: #8495a7;
+  font-size: 12px; /* Ukuran teks */
+  color: #8495a7; /* Warna teks */
 }
 
 /* RESPONSIVE */
+/* Tampilan saat layar berukuran maksimal 900px */
 @media (max-width: 900px) {
   .main-content {
-    padding: 30px;
+    padding: 30px; /* Mengurangi padding konten */
   }
 
   .content-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* Form dan informasi menjadi satu kolom */
   }
 }
 
+/* Tampilan saat layar berukuran maksimal 600px */
 @media (max-width: 600px) {
   .container {
-    flex-direction: column;
+    flex-direction: column; /* Sidebar berada di atas konten */
   }
 
   .sidebar {
-    width: 100%;
-    min-height: auto;
-    height: auto;
-    position: relative;
+    width: 100%; /* Sidebar memenuhi lebar layar */
+    min-height: auto; /* Tinggi menyesuaikan isi */
+    height: auto; /* Mengikuti tinggi konten */
+    position: relative; /* Sidebar berada di posisi normal */
   }
 
   .logo {
-    margin-bottom: 20px;
+    margin-bottom: 20px; /* Mengurangi jarak logo ke menu */
   }
 
   .menu a {
-    margin-bottom: 5px;
+    margin-bottom: 5px; /* Mengurangi jarak link menu */
   }
 
   .logout {
-    margin-top: 15px;
+    margin-top: 15px; /* Memberi jarak logout dari menu */
   }
 
   .main-content {
-    padding: 25px 18px;
+    padding: 25px 18px; /* Mengurangi padding konten */
   }
 
   .page-header h1 {
-    font-size: 26px;
+    font-size: 26px; /* Memperkecil judul halaman */
   }
 
   .form-card,
   .info-card {
-    padding: 20px;
+    padding: 20px; /* Memperkecil padding card */
   }
 }

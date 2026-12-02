@@ -9,191 +9,427 @@
   <body>
     <div class="container">
       <header>
-        <h1>Novella.</h1>
-        <h2>Kelola Peminjaman</h2>
-        <p>Daftar pengajuan peminjaman buku perpustakaan Novella.</p>
+        <h1>Kelola Peminjaman</h1>
+        <p>Kelola pengajuan peminjaman dan persediaan buku Novella.</p>
       </header>
 
       <div class="top-actions">
-        <a href="index.html">Kembali ke Formulir</a>
-        <a href="peminjaman.html">Lihat Status Peminjaman</a>
+        <a href="peminjaman.html" class="back-button">Kembali</a>
+        <a href="katalog.html" class="catalog-button">Lihat Katalog</a>
       </div>
 
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>No.</th>
-              <th>Nama Peminjam</th>
-              <th>Buku</th>
-              <th>Tanggal Pinjam</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tabelPeminjaman"></tbody>
-        </table>
-      </div>
+      <section class="stock-section">
+        <div class="section-heading">
+          <div>
+            <h2>Persediaan Buku</h2>
+            <p>Stok awal setiap judul adalah 5 buku.</p>
+          </div>
+        </div>
 
-      <p id="pesanKosong" class="empty-message"></p>
+        <div class="stock-table-wrapper">
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Judul Buku</th>
+                <th>Stok Tersedia</th>
+                <th>Atur Stok</th>
+              </tr>
+            </thead>
+            <tbody id="daftarStok"></tbody>
+          </table>
+        </div>
+      </section>
 
-      <footer>© 2026 Novella Library. All Rights Reserved.</footer>
+      <section class="loan-section">
+        <h2>Daftar Pengajuan Peminjaman</h2>
+        <p class="section-description">
+          Periksa dan kelola setiap pengajuan peminjaman buku.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Nama Peminjam</th>
+                <th>Buku</th>
+                <th>Tanggal Pinjam</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="daftarPeminjaman"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
 
     <script>
+      // Daftar judul buku yang tersedia di Novella
+      const daftarBuku = [
+        "The Psychology of Money",
+        "Laut Bercerita",
+        "Negeri 5 Menara",
+        "Perahu Kertas",
+        "5 cm",
+        "Laskar Pelangi",
+        "Hujan",
+        "Sang Pemimpi",
+        "The Mountain Is You",
+        "Seporsi Mie Ayam Sebelum Mati",
+      ];
+
+      // Mengambil data peminjaman dari localStorage
       function ambilData() {
         return JSON.parse(localStorage.getItem("novellaPeminjaman")) || [];
       }
 
+      // Menyimpan data peminjaman ke localStorage
       function simpanData(data) {
         localStorage.setItem("novellaPeminjaman", JSON.stringify(data));
       }
 
+      // Mengambil stok buku dari localStorage
+      function ambilStok() {
+        let stok = JSON.parse(localStorage.getItem("novellaStokBuku"));
+
+        // Jika stok belum pernah dibuat, semua buku diberi stok 5
+        if (!stok) {
+          stok = {};
+
+          daftarBuku.forEach(function (judul) {
+            stok[judul] = 5;
+          });
+
+          simpanStok(stok);
+        }
+
+        // Memastikan semua judul buku mempunyai data stok
+        daftarBuku.forEach(function (judul) {
+          if (typeof stok[judul] !== "number") {
+            stok[judul] = 5;
+          }
+        });
+
+        simpanStok(stok);
+        return stok;
+      }
+
+      // Menyimpan stok buku
+      function simpanStok(stok) {
+        localStorage.setItem("novellaStokBuku", JSON.stringify(stok));
+      }
+
+      // Mengubah tanggal menjadi format Indonesia
       function formatTanggal(tanggal) {
         if (!tanggal) return "-";
 
         return new Date(tanggal + "T00:00:00").toLocaleDateString("id-ID", {
           day: "numeric",
-          month: "short",
+          month: "long",
           year: "numeric",
         });
       }
 
+      // Menampilkan status terlambat jika tanggal pengembalian sudah lewat
       function statusAktif(data) {
         if (
           data.status !== "Dikembalikan" &&
           data.status !== "Ditolak" &&
-          data.tanggalKembali < new Date().toISOString().slice(0, 10)
+          data.tanggalKembali
         ) {
-          return "Terlambat";
+          const hariIni = new Date();
+          hariIni.setHours(0, 0, 0, 0);
+
+          const tanggalKembali = new Date(data.tanggalKembali + "T00:00:00");
+
+          if (tanggalKembali < hariIni) {
+            return "Terlambat";
+          }
         }
 
         return data.status;
       }
 
-      function tampilkanData() {
-        const daftar = ambilData();
-        const tabel = document.getElementById("tabelPeminjaman");
-        const pesan = document.getElementById("pesanKosong");
+      // Menampilkan daftar stok buku
+      function tampilkanStok() {
+        const stok = ambilStok();
+        const tempatStok = document.getElementById("daftarStok");
 
-        tabel.innerHTML = "";
+        tempatStok.innerHTML = "";
 
-        if (daftar.length === 0) {
-          pesan.textContent = "Belum ada data peminjaman.";
+        daftarBuku.forEach(function (judul, index) {
+          const jumlah = stok[judul];
+
+          tempatStok.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${judul}</td>
+            <td>
+              <span class="stock-number">${jumlah}</span>
+            </td>
+            <td>
+              <button class="edit-stock-button"
+                onclick="editStok('${judul.replace(/'/g, "\\'")}')">
+                Edit Stok
+              </button>
+            </td>
+          </tr>
+        `;
+        });
+      }
+
+      // Mengubah jumlah stok buku secara manual
+      function editStok(judul) {
+        const stok = ambilStok();
+
+        const jumlahBaru = prompt(
+          "Masukkan jumlah stok baru untuk " + judul + ":",
+          stok[judul],
+        );
+
+        if (jumlahBaru === null) return;
+
+        const angka = Number(jumlahBaru);
+
+        if (jumlahBaru.trim() === "" || !Number.isInteger(angka) || angka < 0) {
+          alert(
+            "Stok harus berupa bilangan bulat dan tidak boleh kurang dari 0.",
+          );
           return;
         }
 
-        pesan.textContent = "";
+        stok[judul] = angka;
+        simpanStok(stok);
 
-        daftar.forEach(function (data, index) {
-          const baris = document.createElement("tr");
-
-          const nomor = document.createElement("td");
-          nomor.textContent = index + 1;
-
-          const nama = document.createElement("td");
-          nama.textContent = data.nama;
-
-          const buku = document.createElement("td");
-          buku.textContent = data.buku.join(", ");
-
-          const tanggal = document.createElement("td");
-          tanggal.textContent = formatTanggal(data.tanggalPinjam);
-
-          const status = document.createElement("td");
-          status.textContent = statusAktif(data);
-          status.className = "status";
-
-          const aksi = document.createElement("td");
-          aksi.className = "actions";
-
-          const setuju = document.createElement("button");
-          setuju.textContent = "Setujui";
-          setuju.className = "approve-btn";
-          setuju.disabled = data.status !== "Menunggu Persetujuan";
-          setuju.onclick = function () {
-            ubahStatus(data.id, "Disetujui", "");
-          };
-
-          const tolak = document.createElement("button");
-          tolak.textContent = "Tolak";
-          tolak.className = "reject-btn";
-          tolak.disabled = data.status !== "Menunggu Persetujuan";
-          tolak.onclick = function () {
-            const alasan = prompt("Masukkan alasan penolakan:");
-
-            if (alasan === null) return;
-
-            if (alasan.trim() === "") {
-              alert("Alasan penolakan harus diisi.");
-              return;
-            }
-
-            ubahStatus(data.id, "Ditolak", alasan.trim());
-          };
-
-          const pinjam = document.createElement("button");
-          pinjam.textContent = "Sedang Dipinjam";
-          pinjam.className = "borrow-btn";
-          pinjam.disabled = data.status !== "Disetujui";
-          pinjam.onclick = function () {
-            ubahStatus(data.id, "Sedang Dipinjam", "");
-          };
-
-          const kembali = document.createElement("button");
-          kembali.textContent = "Dikembalikan";
-          kembali.className = "return-btn";
-          kembali.disabled = data.status !== "Sedang Dipinjam";
-          kembali.onclick = function () {
-            ubahStatus(data.id, "Dikembalikan", "");
-          };
-
-          const edit = document.createElement("button");
-          edit.textContent = "Edit Nama";
-          edit.className = "edit-btn";
-          edit.onclick = function () {
-            editNama(data.id);
-          };
-
-          const hapus = document.createElement("button");
-          hapus.textContent = "Hapus";
-          hapus.className = "delete-btn";
-          hapus.onclick = function () {
-            hapusData(data.id);
-          };
-
-          aksi.append(setuju, tolak, pinjam, kembali, edit, hapus);
-
-          baris.append(nomor, nama, buku, tanggal, status, aksi);
-          tabel.appendChild(baris);
-        });
+        tampilkanStok();
+        alert("Stok buku berhasil diperbarui.");
       }
 
-      function ubahStatus(id, statusBaru, alasan) {
-        const daftar = ambilData();
+      // Memeriksa apakah semua buku dalam pengajuan masih tersedia
+      function cekKetersediaan(buku, stok) {
+        for (let i = 0; i < buku.length; i++) {
+          if (!daftarBuku.includes(buku[i])) {
+            return "Judul buku tidak ditemukan: " + buku[i];
+          }
 
-        const data = daftar.find(function (item) {
-          return item.id === id;
-        });
-
-        if (data) {
-          data.status = statusBaru;
-          data.alasan = alasan;
-          simpanData(daftar);
-          tampilkanData();
+          if (stok[buku[i]] <= 0) {
+            return 'Stok buku "' + buku[i] + '" sudah habis.';
+          }
         }
+
+        return "";
       }
 
-      function editNama(id) {
-        const daftar = ambilData();
+      // Mengurangi stok ketika pengajuan disetujui
+      function kurangiStok(data) {
+        const stok = ambilStok();
 
-        const data = daftar.find(function (item) {
+        const pesan = cekKetersediaan(data.buku, stok);
+
+        if (pesan) {
+          alert(pesan);
+          return false;
+        }
+
+        data.buku.forEach(function (judul) {
+          stok[judul]--;
+        });
+
+        simpanStok(stok);
+        data.stokDipotong = true;
+        data.stokDikembalikan = false;
+
+        return true;
+      }
+
+      // Mengembalikan stok setelah buku dikembalikan
+      function kembalikanStok(data) {
+        if (!data.stokDipotong || data.stokDikembalikan) {
+          return;
+        }
+
+        const stok = ambilStok();
+
+        data.buku.forEach(function (judul) {
+          if (daftarBuku.includes(judul)) {
+            stok[judul]++;
+          }
+        });
+
+        simpanStok(stok);
+
+        data.stokDikembalikan = true;
+      }
+
+      // Menampilkan semua pengajuan peminjaman
+      function tampilkanData() {
+        const data = ambilData();
+        const tempatData = document.getElementById("daftarPeminjaman");
+
+        tempatData.innerHTML = "";
+
+        if (data.length === 0) {
+          tempatData.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-data">
+              Belum ada pengajuan peminjaman.
+            </td>
+          </tr>
+        `;
+
+          return;
+        }
+
+        data.forEach(function (item, index) {
+          const status = statusAktif(item);
+
+          tempatData.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>
+              <strong>${item.nama}</strong><br>
+              <small>NISN: ${item.nisn}</small>
+            </td>
+            <td>${item.buku.join(", ")}</td>
+            <td>${formatTanggal(item.tanggalPinjam)}</td>
+            <td>
+              <span class="status">${status}</span>
+              ${item.alasan ? `<small class="reason">${item.alasan}</small>` : ""}
+            </td>
+            <td>
+              <div class="action-buttons">
+                ${
+                  item.status === "Menunggu Persetujuan"
+                    ? `
+                      <button class="approve-button"
+                        onclick="ubahStatus(${item.id}, 'Disetujui')">
+                        Setujui
+                      </button>
+                      <button class="reject-button"
+                        onclick="tolakPeminjaman(${item.id})">
+                        Tolak
+                      </button>
+                    `
+                    : ""
+                }
+
+                ${
+                  item.status === "Disetujui"
+                    ? `
+                      <button class="borrowed-button"
+                        onclick="ubahStatus(${item.id}, 'Sedang Dipinjam')">
+                        Sedang Dipinjam
+                      </button>
+                    `
+                    : ""
+                }
+
+                ${
+                  item.status === "Sedang Dipinjam"
+                    ? `
+                      <button class="return-button"
+                        onclick="ubahStatus(${item.id}, 'Dikembalikan')">
+                        Dikembalikan
+                      </button>
+                    `
+                    : ""
+                }
+
+                <button class="edit-button"
+                  onclick="editNama(${item.id})">
+                  Edit Nama
+                </button>
+
+                <button class="delete-button"
+                  onclick="hapusData(${item.id})">
+                  Hapus
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        });
+      }
+
+      // Mengubah status peminjaman
+      function ubahStatus(id, statusBaru) {
+        const data = ambilData();
+        const index = data.findIndex(function (item) {
           return item.id === id;
         });
 
-        if (!data) return;
+        if (index === -1) return;
 
-        const namaBaru = prompt("Masukkan nama peminjam:", data.nama);
+        const item = data[index];
+
+        // Stok hanya berkurang saat pengajuan disetujui
+        if (statusBaru === "Disetujui") {
+          if (item.status !== "Menunggu Persetujuan") return;
+
+          if (!kurangiStok(item)) return;
+        }
+
+        // Stok dikembalikan saat buku sudah dikembalikan
+        if (statusBaru === "Dikembalikan") {
+          if (
+            item.status !== "Sedang Dipinjam" &&
+            item.status !== "Disetujui"
+          ) {
+            return;
+          }
+
+          kembalikanStok(item);
+        }
+
+        item.status = statusBaru;
+
+        simpanData(data);
+        tampilkanData();
+        tampilkanStok();
+      }
+
+      // Menolak pengajuan dengan alasan
+      function tolakPeminjaman(id) {
+        const alasan = prompt("Masukkan alasan penolakan:");
+
+        if (alasan === null) return;
+
+        if (alasan.trim() === "") {
+          alert("Alasan penolakan tidak boleh kosong.");
+          return;
+        }
+
+        const data = ambilData();
+        const index = data.findIndex(function (item) {
+          return item.id === id;
+        });
+
+        if (index === -1) return;
+
+        if (data[index].status !== "Menunggu Persetujuan") return;
+
+        data[index].status = "Ditolak";
+        data[index].alasan = alasan;
+
+        simpanData(data);
+        tampilkanData();
+      }
+
+      // Mengubah nama peminjam
+      function editNama(id) {
+        const data = ambilData();
+        const index = data.findIndex(function (item) {
+          return item.id === id;
+        });
+
+        if (index === -1) return;
+
+        const namaBaru = prompt(
+          "Masukkan nama peminjam yang baru:",
+          data[index].nama,
+        );
 
         if (namaBaru === null) return;
 
@@ -202,28 +438,42 @@
           return;
         }
 
-        data.nama = namaBaru.trim();
-        simpanData(daftar);
+        data[index].nama = namaBaru.trim();
+
+        simpanData(data);
         tampilkanData();
       }
 
+      // Menghapus data peminjaman
       function hapusData(id) {
-        const konfirmasi = confirm(
-          "Apakah kamu yakin ingin menghapus pengajuan ini?",
-        );
+        const yakin = confirm("Apakah kamu yakin ingin menghapus data ini?");
 
-        if (!konfirmasi) return;
+        if (!yakin) return;
 
-        let daftar = ambilData();
-
-        daftar = daftar.filter(function (item) {
-          return item.id !== id;
+        const data = ambilData();
+        const index = data.findIndex(function (item) {
+          return item.id === id;
         });
 
-        simpanData(daftar);
+        if (index === -1) return;
+
+        const item = data[index];
+
+        // Jika stok sudah dipotong tetapi belum dikembalikan,
+        // stok dipulihkan sebelum data dihapus.
+        if (item.stokDipotong && !item.stokDikembalikan) {
+          kembalikanStok(item);
+        }
+
+        data.splice(index, 1);
+
+        simpanData(data);
         tampilkanData();
+        tampilkanStok();
       }
 
+      // Menjalankan tampilan saat halaman dibuka
+      tampilkanStok();
       tampilkanData();
     </script>
   </body>
